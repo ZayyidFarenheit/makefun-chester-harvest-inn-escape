@@ -67,15 +67,27 @@ function ovenUnit(ctx, x, y, temp, blast, t) {
   // flames are drawn once by the main renderer, at the oven mouth
 }
 export function drawFlames(ctx, x, y, w, power, t) {
+  // EPIC oven blast: huge glowing multi-layer flame wave + tall tongues
+  const glow = ctx.createRadialGradient(x + w / 2, y - 60, 10, x + w / 2, y - 60, w * 0.75);
+  glow.addColorStop(0, 'rgba(255,180,60,0.55)'); glow.addColorStop(1, 'rgba(255,120,20,0)');
+  ctx.fillStyle = glow; ctx.beginPath(); ctx.ellipse(x + w / 2, y - 60, w * 0.75, 150 * power, 0, 0, 7); ctx.fill();
   const cols = ['#ffd94d', '#f07b1d', '#d92b1f'];
+  const baseH = [110, 135, 165]; // yellow core on top, red widest at back — big, but the oven dial stays above the flames
   for (let layer = 2; layer >= 0; layer--) {
     ctx.fillStyle = cols[layer]; ctx.beginPath(); ctx.moveTo(x, y);
-    for (let i = 0; i <= 10; i++) {
-      const px = x + (i / 10) * w;
-      const h = (34 + Math.sin(i * 2.1 + t * 9 + layer) * 14 + layer * 8) * power;
+    for (let i = 0; i <= 14; i++) {
+      const px = x + (i / 14) * w;
+      const h = (baseH[layer] + Math.sin(i * 2.1 + t * 9 + layer * 1.7) * 34 + Math.sin(i * 5.3 + t * 14) * 12) * power;
       ctx.lineTo(px, y - h);
     }
     ctx.lineTo(x + w, y); ctx.closePath(); ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+  }
+  // tall flame tongues licking up
+  ctx.fillStyle = '#ffd94d';
+  for (let i = 0; i < 5; i++) {
+    const fx = x + w * (0.12 + i * 0.19), fh = (110 + ((i * 37) % 50)) * power;
+    ctx.beginPath(); ctx.moveTo(fx - 16, y - 40); ctx.quadraticCurveTo(fx, y - fh, fx + 16, y - 40); ctx.closePath(); ctx.fill();
     ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke();
   }
 }
@@ -106,7 +118,7 @@ export function drawScenery(ctx, level, t, blast) {
     ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, 190); ctx.lineTo(x + sway, 226); ctx.stroke();
     ctx.fillStyle = '#c9962e'; ctx.beginPath(); ctx.arc(x + sway, 242, 20, 0, 7); ctx.fill(); ctx.stroke();
   }
-  if (L.oven) ovenUnit(ctx, 900, 390, L.temp, blast, t);
+  if (L.oven) ovenUnit(ctx, 900, 330, L.temp, blast, t);
   floorTiles(ctx);
   // hay bales / tables are drawn by hazards/props in main (positioned per shot)
 }

@@ -237,10 +237,10 @@ function render(t) {
   // hide spots
   drawHideTable(ctx, 300, 560, 'PECAN');
   ctx.fillStyle = '#d8a94e'; ctx.beginPath(); ctx.ellipse(700, 610, 52, 30, 0, 0, 7); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#221109'; ctx.stroke();
-  // exit door (right, glowing)
-  drawExitDoor(ctx, 1165, 640, t);
   // oven blast banner + flames
-  if (blastPower > 0) { drawOvenBlastBanner(ctx, t); drawFlames(ctx, 900, 620, 240, blastPower, t); }
+  if (blastPower > 0) { drawOvenBlastBanner(ctx, t); drawFlames(ctx, 800, 640, 380, blastPower, t); }
+  // exit door (right, glowing) — drawn after the flames so EXIT stays readable
+  drawExitDoor(ctx, 1165, 640, t);
   // knives
   for (const k of s.knives) drawKnife(ctx, k, t);
   // corn projectiles
@@ -300,9 +300,12 @@ function stageShot(name) {
   s.knives = [
     { kind: 'drop', x: 720, y: 340, vy: 120, telegraph: 0, w: 26, h: 110, done: false },
     { kind: 'drop', x: 790, y: 300, vy: 60, telegraph: 0.4, w: 26, h: 110, done: false },
-    { kind: 'slide', x: 900, y: FIELD.groundY - 60, vx: -420, w: 110, h: 26, done: false },
+    { kind: 'slide', x: 760, y: FIELD.groundY - 60, vx: -420, w: 110, h: 26, done: false },
   ];
   s.missions[0].done = true; s.missions[1].done = true;
+  burst(s.particles, 1010, 560, 'ember', 26);
+  burst(s.particles, 1010, 600, 'leaf', 10);
+  burst(s.particles, 560, 430, 'feather', 8);
   return 'play';
 }
 
