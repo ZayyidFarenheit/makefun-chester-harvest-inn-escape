@@ -1,0 +1,112 @@
+// Packed festive inn scenery: wallpaper, bunting, windows, shelves, floor — per level.
+import { FIELD, PALETTE, INK } from './config.js';
+import { rr, star } from './drawPrimitives.js';
+
+function wallpaper(ctx, t, warm) {
+  ctx.fillStyle = warm ? '#f7c948' : '#e8a94e'; ctx.fillRect(0, 0, FIELD.width, FIELD.groundY);
+  ctx.fillStyle = 'rgba(214,138,32,0.25)';
+  for (let x = 0; x < FIELD.width; x += 64) for (let y = 0; y < FIELD.groundY; y += 64) {
+    ctx.beginPath(); ctx.arc(x + 32, y + 32, 5, 0, 7); ctx.fill();
+  }
+  // sunbeams
+  ctx.save(); ctx.globalAlpha = 0.14; ctx.fillStyle = '#fff2b0';
+  for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(760 + i * 90, 0); ctx.lineTo(830 + i * 90, 0); ctx.lineTo(620 + i * 90, FIELD.groundY); ctx.lineTo(540 + i * 90, FIELD.groundY); ctx.closePath(); ctx.fill(); }
+  ctx.restore();
+}
+function bunting(ctx, t) {
+  ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 8);
+  ctx.quadraticCurveTo(320, 52, 640, 14); ctx.quadraticCurveTo(960, 52, 1280, 8); ctx.stroke();
+  const cols = ['#d92b1f', '#f6b73c', '#3f7a3a', '#2e7f7a', '#e58aa0'];
+  for (let i = 0; i < 22; i++) {
+    const x = 30 + i * 58, y = 14 + Math.sin(i * 0.55) * 16 + 14, sway = Math.sin(t * 1.4 + i) * 2;
+    ctx.fillStyle = cols[i % 5]; ctx.beginPath(); ctx.moveTo(x - 13, y - 6 + sway); ctx.lineTo(x + 13, y - 6 + sway); ctx.lineTo(x, y + 20 + sway); ctx.closePath(); ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke();
+  }
+  // string bulbs
+  for (let i = 0; i < 12; i++) {
+    const x = 60 + i * 108, y = 46 + Math.sin(i * 0.8) * 10;
+    ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y - 8); ctx.lineTo(x, y); ctx.stroke();
+    ctx.fillStyle = '#ffd94d'; ctx.beginPath(); ctx.arc(x, y + 7, 7, 0, 7); ctx.fill(); ctx.stroke();
+  }
+}
+function windowPane(ctx, x, y, w, h, t, sunset) {
+  rr(ctx, x, y, w, h, 8); ctx.fillStyle = sunset ? '#ff9a3c' : '#ffd94d'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.fillStyle = '#c96a1e'; ctx.beginPath(); ctx.moveTo(x, y + h * 0.62); ctx.lineTo(x + w, y + h * 0.45); ctx.lineTo(x + w, y + h); ctx.lineTo(x, y + h); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#e8622a'; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(x + 22 + i * 34, y + h * 0.42, 15, 0, 7); ctx.fill(); }
+  ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(x + w / 2, y); ctx.lineTo(x + w / 2, y + h); ctx.moveTo(x, y + h / 2); ctx.lineTo(x + w, y + h / 2); ctx.stroke();
+}
+function floorTiles(ctx) {
+  const y0 = FIELD.groundY, h = FIELD.height - y0;
+  for (let i = 0; i < 16; i++) {
+    ctx.fillStyle = i % 2 ? '#fff1d6' : '#e8622a'; ctx.fillRect(i * 80, y0, 80, h);
+    ctx.fillStyle = i % 2 ? '#e8622a' : '#fff1d6';
+    ctx.beginPath(); ctx.moveTo(i * 80 + 40, y0); ctx.lineTo(i * 80 + 80, y0 + h / 2); ctx.lineTo(i * 80 + 40, y0 + h); ctx.lineTo(i * 80, y0 + h / 2); ctx.closePath(); ctx.fill();
+  }
+  ctx.fillStyle = 'rgba(34,17,9,0.15)'; ctx.fillRect(0, y0, FIELD.width, 6);
+}
+function shelves(ctx, t) {
+  ctx.fillStyle = '#7a4a26'; ctx.fillRect(880, 210, 300, 14); ctx.fillRect(880, 300, 300, 14);
+  const jars = ['#c0392b', '#f6b73c', '#e58aa0', '#3f7a3a', '#d92b1f'];
+  for (let i = 0; i < 5; i++) {
+    ctx.fillStyle = jars[i]; rr(ctx, 892 + i * 56, 168, 40, 42, 8); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.fillStyle = '#fff3d6'; ctx.fillRect(902 + i * 56, 182, 20, 14);
+  }
+  for (let i = 0; i < 4; i++) { ctx.fillStyle = '#f2c94c'; ctx.beginPath(); ctx.ellipse(920 + i * 62, 292, 26, 10, 0, 0, 7); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke(); }
+}
+function ovenUnit(ctx, x, y, temp, blast, t) {
+  // red brick oven, open door, dial — the right-hand anchor of the kitchen
+  ctx.fillStyle = '#b03a2a'; rr(ctx, x, y, 210, 190, 10); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.fillStyle = '#8a2a1e'; ctx.fillRect(x + 12, y + 12, 186, 26);
+  ctx.fillStyle = '#fff8e7'; ctx.beginPath(); ctx.arc(x + 105, y + 78, 34, 0, 7); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.strokeStyle = '#d92b1f'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x + 105, y + 78); ctx.lineTo(x + 128, y + 56); ctx.stroke();
+  ctx.fillStyle = INK; ctx.font = '900 13px "Trebuchet MS", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(temp + '°F', x + 105, y + 122);
+  ctx.fillStyle = '#ffd94d'; rr(ctx, x + 150, y - 34, 74, 30, 8); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.fillStyle = '#d92b1f'; ctx.font = '900 17px "Trebuchet MS", sans-serif'; ctx.fillText(temp + '°F', x + 187, y - 12);
+  // (oven door stays shut in the frame — the open door used to cover the EXIT sign)
+  // flames are drawn once by the main renderer, at the oven mouth
+}
+export function drawFlames(ctx, x, y, w, power, t) {
+  const cols = ['#ffd94d', '#f07b1d', '#d92b1f'];
+  for (let layer = 2; layer >= 0; layer--) {
+    ctx.fillStyle = cols[layer]; ctx.beginPath(); ctx.moveTo(x, y);
+    for (let i = 0; i <= 10; i++) {
+      const px = x + (i / 10) * w;
+      const h = (34 + Math.sin(i * 2.1 + t * 9 + layer) * 14 + layer * 8) * power;
+      ctx.lineTo(px, y - h);
+    }
+    ctx.lineTo(x + w, y); ctx.closePath(); ctx.fill();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke();
+  }
+}
+export function drawScenery(ctx, level, t, blast) {
+  const L = level;
+  const sunset = L.n >= 8, barn = L.n === 3, cellar = L.n === 5;
+  wallpaper(ctx, t, !cellar);
+  if (cellar) { ctx.fillStyle = '#5a3a22'; ctx.fillRect(0, 0, FIELD.width, FIELD.groundY); }
+  bunting(ctx, t);
+  if (barn) {
+    ctx.fillStyle = '#8a4a2a'; for (let i = 0; i < 10; i++) ctx.fillRect(i * 130, 60, 10, FIELD.groundY - 60);
+    // crates + barrels fill the barn floor
+    ctx.fillStyle = '#a06a35'; ctx.fillRect(470, 560, 80, 80); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.strokeRect(470, 560, 80, 80);
+    ctx.fillRect(830, 580, 70, 60); ctx.strokeRect(830, 580, 70, 60);
+    ctx.fillStyle = '#7a4a26'; ctx.beginPath(); ctx.ellipse(1010, 600, 34, 42, 0, 0, 7); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.fillStyle = '#f6b73c'; ctx.beginPath(); ctx.arc(240, 600, 26, 0, 7); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.fillStyle = '#d8a94e'; ctx.beginPath(); ctx.ellipse(950, 612, 52, 28, 0, 0, 7); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,190,80,0.25)'; ctx.beginPath(); ctx.moveTo(300, 80); ctx.lineTo(420, 80); ctx.lineTo(700, FIELD.groundY); ctx.lineTo(420, FIELD.groundY); ctx.closePath(); ctx.fill();
+  }
+  windowPane(ctx, 1060, 180, 150, 170, t, sunset);
+  if (L.n === 6) { shelves(ctx, t); }
+  if (L.n >= 2) { // pumpkins
+    for (let i = 0; i < 3; i++) { ctx.fillStyle = '#f07b1d'; ctx.beginPath(); ctx.ellipse(90 + i * 62, 596, 34, 28, 0, 0, 7); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke(); }
+  }
+  // hanging brass kettles, low on the wall so they never hide under the HUD
+  for (let i = 0; i < 2; i++) {
+    const x = 960 + i * 130, sway = Math.sin(t + i * 2) * 4;
+    ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, 190); ctx.lineTo(x + sway, 226); ctx.stroke();
+    ctx.fillStyle = '#c9962e'; ctx.beginPath(); ctx.arc(x + sway, 242, 20, 0, 7); ctx.fill(); ctx.stroke();
+  }
+  if (L.oven) ovenUnit(ctx, 900, 390, L.temp, blast, t);
+  floorTiles(ctx);
+  // hay bales / tables are drawn by hazards/props in main (positioned per shot)
+}
