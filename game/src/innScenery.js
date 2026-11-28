@@ -63,34 +63,51 @@ function ovenUnit(ctx, x, y, temp, blast, t) {
   ctx.fillStyle = INK; ctx.font = '900 13px "Trebuchet MS", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(temp + '°F', x + 105, y + 122);
   ctx.fillStyle = '#ffd94d'; rr(ctx, x + 150, y - 34, 74, 30, 8); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke();
   ctx.fillStyle = '#d92b1f'; ctx.font = '900 17px "Trebuchet MS", sans-serif'; ctx.fillText(temp + '°F', x + 187, y - 12);
-  // (oven door stays shut in the frame — the open door used to cover the EXIT sign)
+  // open door, swung out to the right of the oven like the reference
+  ctx.save(); ctx.translate(x + 208, y + 82); ctx.rotate(0.12);
+  ctx.fillStyle = '#d92b1f'; rr(ctx, 0, -42, 62, 92, 8); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.fillStyle = '#ffd94d'; ctx.fillRect(14, -20, 34, 48); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.strokeRect(14, -20, 34, 48); ctx.restore();
   // flames are drawn once by the main renderer, at the oven mouth
 }
 export function drawFlames(ctx, x, y, w, power, t) {
-  // EPIC oven blast: huge glowing multi-layer flame wave + tall tongues
-  const glow = ctx.createRadialGradient(x + w / 2, y - 60, 10, x + w / 2, y - 60, w * 0.75);
-  glow.addColorStop(0, 'rgba(255,180,60,0.55)'); glow.addColorStop(1, 'rgba(255,120,20,0)');
-  ctx.fillStyle = glow; ctx.beginPath(); ctx.ellipse(x + w / 2, y - 60, w * 0.75, 150 * power, 0, 0, 7); ctx.fill();
-  const cols = ['#ffd94d', '#f07b1d', '#d92b1f'];
-  const baseH = [110, 135, 165]; // yellow core on top, red widest at back — big, but the oven dial stays above the flames
-  for (let layer = 2; layer >= 0; layer--) {
-    ctx.fillStyle = cols[layer]; ctx.beginPath(); ctx.moveTo(x, y);
-    for (let i = 0; i <= 14; i++) {
-      const px = x + (i / 14) * w;
-      const h = (baseH[layer] + Math.sin(i * 2.1 + t * 9 + layer * 1.7) * 34 + Math.sin(i * 5.3 + t * 14) * 12) * power;
-      ctx.lineTo(px, y - h);
+  // TOP-1 FIRE: a long, low, rounded flame wave lying on the floor —
+  // red outer wave, orange middle, yellow core, smooth humps (never triangles).
+  const glow = ctx.createRadialGradient(x + w / 2, y - 40, 10, x + w / 2, y - 40, w * 0.7);
+  glow.addColorStop(0, 'rgba(255,180,60,0.5)'); glow.addColorStop(1, 'rgba(255,120,20,0)');
+  ctx.fillStyle = glow; ctx.beginPath(); ctx.ellipse(x + w / 2, y - 40, w * 0.7, 110 * power, 0, 0, 7); ctx.fill();
+  const layers = [
+    { col: '#d92b1f', h: 155, inset: 0 },
+    { col: '#f07b1d', h: 140, inset: 22 },
+    { col: '#ffd94d', h: 120, inset: 48 },
+  ];
+  for (const L of layers) {
+    const x0 = x + L.inset, w0 = w - L.inset * 2, humps = 6;
+    const base = 26; // solid base band — valleys never drop to the floor
+    ctx.fillStyle = L.col; ctx.beginPath(); ctx.moveTo(x0, y);
+    ctx.lineTo(x0, y - base);
+    for (let i = 0; i < humps; i++) {
+      const hx0 = x0 + (i / humps) * w0, hx1 = x0 + ((i + 1) / humps) * w0;
+      const hh = (L.h * (0.7 + 0.3 * Math.sin(i * 2.3 + t * 3 + L.h))) * power;
+      const cx = (hx0 + hx1) / 2, cy = y - hh;
+      // ONE smooth dome per hump — no cusp at the top, so peaks are round like the reference
+      ctx.quadraticCurveTo(cx, cy, hx1, y - base);
     }
-    ctx.lineTo(x + w, y); ctx.closePath(); ctx.fill();
+    ctx.lineTo(x0 + w0, y); ctx.closePath(); ctx.fill();
     ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
   }
-  // tall flame tongues licking up
-  ctx.fillStyle = '#ffd94d';
+  // hot ember dots + white-hot licks inside the yellow core
+  ctx.fillStyle = '#fff3d6';
+  for (let i = 0; i < 6; i++) {
+    const ex = x + 60 + i * 52 + Math.sin(t * 5 + i) * 6, ey = y - 40 - (i % 3) * 18;
+    ctx.beginPath(); ctx.arc(ex, ey, 4, 0, 7); ctx.fill();
+  }
+  ctx.fillStyle = '#f07b1d';
   for (let i = 0; i < 5; i++) {
-    const fx = x + w * (0.12 + i * 0.19), fh = (110 + ((i * 37) % 50)) * power;
-    ctx.beginPath(); ctx.moveTo(fx - 16, y - 40); ctx.quadraticCurveTo(fx, y - fh, fx + 16, y - 40); ctx.closePath(); ctx.fill();
-    ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke();
+    const ex = x + 90 + i * 62, ey = y - 60 - (i % 2) * 16;
+    ctx.beginPath(); ctx.arc(ex, ey, 3, 0, 7); ctx.fill();
   }
 }
+
 export function drawScenery(ctx, level, t, blast) {
   const L = level;
   const sunset = L.n >= 8, barn = L.n === 3, cellar = L.n === 5;

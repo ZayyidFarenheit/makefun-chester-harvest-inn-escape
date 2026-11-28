@@ -35,7 +35,7 @@ function newState(levelN, mode) {
     corn: 3, stamina: 100, noise: 0.2, dist: L.dist, clockMin: 3 * 60 + 51,
     trackIdx: L.n <= 2 ? 0 : L.n === 3 ? 1 : L.n <= 5 ? 2 : L.n <= 7 ? 3 : 4,
     planDone: 2, missions: newMissions(L), tutorialDone: {},
-    chester: newChester(120), hector: { x: 180, y: 600, dir: 1, state: 'PATROL', t: 0, windup: 0, speed: L.hector, dist: 400, missed: false },
+    chester: newChester(120), hector: { x: 180, y: 585, dir: 1, state: 'PATROL', t: 0, windup: 0, speed: L.hector, dist: 400, missed: false },
     pretzel: { x: 300, y: 622, dir: 1, bark: 0 },
     knives: [], corns: [], spots: [{ x: 300, y: 600, label: 'PECAN' }, { x: 700, y: 600, label: 'HAY' }],
     blast: 0, blastT: 4, knifeT: 2, cartT: 5, time: 0, clearT: 0, caughtCount: 0,
@@ -238,7 +238,7 @@ function render(t) {
   drawHideTable(ctx, 300, 560, 'PECAN');
   ctx.fillStyle = '#d8a94e'; ctx.beginPath(); ctx.ellipse(700, 610, 52, 30, 0, 0, 7); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#221109'; ctx.stroke();
   // oven blast banner + flames
-  if (blastPower > 0) { drawOvenBlastBanner(ctx, t); drawFlames(ctx, 800, 640, 380, blastPower, t); }
+  if (blastPower > 0) { drawOvenBlastBanner(ctx, t); drawFlames(ctx, 760, 640, 420, blastPower, t); }
   // exit door (right, glowing) — drawn after the flames so EXIT stays readable
   drawExitDoor(ctx, 1165, 640, t);
   // knives
@@ -249,8 +249,8 @@ function render(t) {
   drawPretzel(ctx, s.pretzel, t);
   drawHector(ctx, s.hector, t);
   if (s.hector.state === 'CHASING' || s.hector.state === 'LUNGE!') {
-    const lunging = s.hector.state === 'LUNGE!';
-    bubble(ctx, lunging ? 24 : s.hector.x - 60, s.hector.y - 170, lunging ? 320 : 190, 40, lunging ? '"Back to the roasting pan, Chester!"' : '"C\'mere, gobbler!"', s.hector.x + 10, s.hector.y - 128);
+    // reference bubble, exactly as the top-1: "C'mere, gobbler!"
+    bubble(ctx, 24, s.hector.y - 170, 190, 40, '"C\'mere, gobbler!"', s.hector.x + 10, s.hector.y - 128);
   }
   if (s.hector.state === 'SEARCHING') {
     ctx.save(); ctx.globalAlpha = 0.28; ctx.fillStyle = '#ffd94d';
@@ -280,7 +280,7 @@ function stageShot(name) {
     s.score = 4860; s.coins = 1; s.lives = 3; s.corn = 2; s.stamina = 82; s.noise = 0.05; s.dist = 96; s.clockMin = 3 * 60 + 48;
     s.chester = { ...newChester(700), hide: true, x: 700, y: FIELD.groundY - 40 };
     s.hideSpot = { x: 700, y: 600, label: 'HAY' };
-    s.hector = { x: 420, y: 600, dir: 1, state: 'SEARCHING', t: 1.1, windup: 0, speed: 180, dist: 280, missed: false };
+    s.hector = { x: 420, y: 585, dir: 1, state: 'SEARCHING', t: 1.1, windup: 0, speed: 180, dist: 280, missed: false };
     s.pretzel = { x: 520, y: 622, dir: 1, bark: 1 };
     s.missions[0].done = true; s.missions[1].done = true;
     return 'play';
@@ -294,7 +294,7 @@ function stageShot(name) {
   s.score = 12480; s.coins = 0; s.lives = 3; s.corn = 3; s.stamina = 68; s.noise = 0.2; s.dist = 20; s.clockMin = 3 * 60 + 51;
   s.combo.closeShaves = 2; s.planDone = 2;
   s.chester = { ...newChester(560), x: 560, y: 470, vy: -120, onGround: false, flutter: true, flutters: 1, face: 1 };
-  s.hector = { x: 180, y: 600, dir: 1, state: 'LUNGE!', t: 0, windup: 0.2, speed: 245, dist: 380, missed: false };
+  s.hector = { x: 180, y: 585, dir: 1, state: 'LUNGE!', t: 0, windup: 0.2, speed: 245, dist: 380, missed: false };
   s.pretzel = { x: 330, y: 622, dir: 1, bark: 1 };
   s.blast = 1; s.blastT = 3;
   s.knives = [

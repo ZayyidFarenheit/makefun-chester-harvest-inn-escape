@@ -17,7 +17,7 @@ export function drawMenu(ctx, s, t) {
   drawScenery(ctx, LEVELS[6], t, 0);
   // diorama: big Chester left, Hector right
   drawChester(ctx, { x: 210, y: 520, face: 1, flutter: false, onGround: true }, t);
-  drawHector(ctx, { x: 1060, y: 560, dir: -1, state: 'CHASING', t: 0 }, t);
+  drawHector(ctx, { x: 1060, y: 578, dir: -1, state: 'CHASING', t: 0 }, t);
   drawPretzel(ctx, { x: 930, y: 620, dir: -1, bark: 1 }, t);
   ctx.save(); ctx.globalAlpha = 0.92; ctx.fillStyle = '#fff8e7'; ctx.fillRect(0, 0, FIELD.width, FIELD.height); ctx.restore();
   // title
@@ -43,7 +43,7 @@ export function drawMenu(ctx, s, t) {
   text(ctx, 'Perks: ' + PERKS.map(p => (loadPerks().includes(p.id) ? '★ ' : '☆ ') + p.name).join('  ·  '), 640, 528, 12, '#8a6a3a', 700, 'center');
   // mini Chester + Hector strip at bottom
   drawChester(ctx, { x: 180, y: 610, face: 1, flutter: false, onGround: true }, t);
-  drawHector(ctx, { x: 1100, y: 630, dir: -1, state: 'PATROL', t: 0 }, t);
+  drawHector(ctx, { x: 1100, y: 578, dir: -1, state: 'PATROL', t: 0 }, t);
   s.ui = ui;
 }
 export function drawHowTo(ctx, s) {

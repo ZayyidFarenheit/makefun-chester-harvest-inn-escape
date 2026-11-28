@@ -32,33 +32,59 @@ export function updateHector(h, chester, noise, dt, level) {
   h.dist = dist;
 }
 export function drawHector(ctx, h, t) {
-  ctx.save(); ctx.translate(h.x, h.y);
+  // Farmer Thatch — redrawn to match the top-1 reference: tall and lanky, straw hat,
+  // red plaid shirt, plain white apron, dark trousers, boots, carving knife raised.
+  // Anchor: body centre (0,0); feet ~+52, hat top ~-88.
+  ctx.save(); ctx.translate(h.x, h.y); ctx.scale(1.2, 1.2);
   const dir = h.dir || 1; if (dir < 0) ctx.scale(-1, 1);
-  const run = h.state === 'CHASING' ? Math.sin(t * 14) * 4 : Math.sin(t * 3) * 1;
-  const lunge = h.state === 'LUNGE!' ? -14 + Math.sin(t * 30) * 3 : 0;
-  // legs
-  ctx.fillStyle = '#3a2a1a'; ctx.fillRect(-16, 18, 12, 34 + run * 0.3); ctx.fillRect(4, 18, 12, 34 - run * 0.3);
-  // plaid vest + apron "FOUR O'CLOCK FEAST!"
-  ctx.fillStyle = '#3f7a3a'; ctx.beginPath(); ctx.ellipse(0, -6 + lunge, 30, 34, 0, 0, 7); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
-  ctx.strokeStyle = '#d92b1f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-26, -22); ctx.lineTo(26, 6); ctx.moveTo(26, -22); ctx.lineTo(-26, 6); ctx.stroke();
-  ctx.fillStyle = '#fff8e7'; ctx.fillRect(-20, -2 + lunge, 40, 34); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.strokeRect(-20, -2 + lunge, 40, 34);
-  ctx.fillStyle = INK; ctx.font = '700 6px "Trebuchet MS", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('FOUR', 0, 8 + lunge); ctx.fillText('O\'CLOCK', 0, 16 + lunge); ctx.fillText('FEAST!', 0, 24 + lunge);
-  // arm + carving knife
-  ctx.save(); ctx.translate(22, -18 + lunge); ctx.rotate(h.state === 'LUNGE!' ? -1.2 : -0.5 + Math.sin(t * 4) * 0.1);
-  ctx.fillStyle = '#d92b1f'; ctx.fillRect(0, -5, 26, 10); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.strokeRect(0, -5, 26, 10);
-  ctx.fillStyle = '#e8edf2'; ctx.beginPath(); ctx.moveTo(26, -7); ctx.lineTo(58, -2); ctx.lineTo(26, 4); ctx.closePath(); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke();
-  ctx.fillStyle = '#7a4a26'; ctx.fillRect(20, -6, 8, 12); ctx.restore();
-  // head, hat, mustache
-  ctx.fillStyle = '#e8b98a'; ctx.beginPath(); ctx.arc(0, -52 + lunge, 20, 0, 7); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
-  ctx.fillStyle = '#f6b73c'; ctx.beginPath(); ctx.ellipse(0, -66 + lunge, 30, 8, 0, 0, 7); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke();
-  ctx.fillStyle = '#e8c25a'; ctx.beginPath(); ctx.ellipse(0, -76 + lunge, 18, 12, 0, Math.PI, 0); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(-8, -48 + lunge, 9, 4, -0.4, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(8, -48 + lunge, 9, 4, 0.4, 0, 7); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-7, -58 + lunge, 3.5, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(7, -58 + lunge, 3.5, 0, 7); ctx.fill();
-  ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(-7, -58 + lunge, 1.8, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(7, -58 + lunge, 1.8, 0, 7); ctx.fill();
+  const running = h.state === 'CHASING' || h.state === 'PATROL';
+  const step = running ? Math.sin(t * 12) * 6 : 0;
+  const lunge = h.state === 'LUNGE!' ? -10 + Math.sin(t * 30) * 2 : 0;
+  // ---- legs: dark trousers, running stride + black boots
+  ctx.fillStyle = '#3a2a1a';
+  ctx.beginPath(); ctx.ellipse(-8 + step * 0.5, 32, 9, 22, 0.25, 0, 7); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(10 - step * 0.5, 32, 9, 22, -0.25, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#221109';
+  ctx.beginPath(); ctx.ellipse(-16 + step, 50, 12, 6, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(18 - step, 50, 12, 6, 0, 0, 7); ctx.fill(); ctx.stroke();
+  // ---- red plaid shirt (torso) + rolled sleeves
+  ctx.fillStyle = '#c0392b'; ctx.beginPath(); ctx.ellipse(0, -8 + lunge, 30, 36, 0, 0, 7); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.strokeStyle = '#8a1f16'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(-28, -26 + lunge); ctx.lineTo(28, -26 + lunge); ctx.moveTo(-28, -8 + lunge); ctx.lineTo(28, -8 + lunge); ctx.moveTo(-28, 10 + lunge); ctx.lineTo(28, 10 + lunge); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(-12, -42 + lunge); ctx.lineTo(-12, 26 + lunge); ctx.moveTo(12, -42 + lunge); ctx.lineTo(12, 26 + lunge); ctx.stroke();
+  // ---- plain white apron with pocket (no tiny text — neat like the reference)
+  ctx.fillStyle = '#fff8e7'; ctx.beginPath(); ctx.roundRect(-19, -4 + lunge, 38, 40, 5); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-19, 14 + lunge); ctx.lineTo(19, 14 + lunge); ctx.stroke();
+  ctx.beginPath(); ctx.roundRect(-10, 20 + lunge, 20, 12, 3); ctx.stroke();
+  // ---- back arm (holding a roasting fork, low)
+  ctx.strokeStyle = '#c0392b'; ctx.lineWidth = 9; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-24, -20 + lunge); ctx.lineTo(-40, 6); ctx.stroke();
+  // ---- front arm raised, waving the carving knife
+  ctx.save(); ctx.translate(24, -24 + lunge); ctx.rotate(h.state === 'LUNGE!' ? -1.9 : -1.1 + Math.sin(t * 4) * 0.08);
+  ctx.strokeStyle = '#c0392b'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(24, -4); ctx.stroke();
+  ctx.fillStyle = '#7a4a26'; ctx.fillRect(22, -9, 10, 12); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.strokeRect(22, -9, 10, 12);
+  ctx.fillStyle = '#e8edf2'; ctx.beginPath(); ctx.moveTo(32, -11); ctx.lineTo(66, -4); ctx.lineTo(32, 2); ctx.closePath(); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(36, -8); ctx.lineTo(56, -4); ctx.lineTo(36, -1); ctx.closePath(); ctx.fill();
   ctx.restore();
-  // lunge "!" star
+  // ---- face: skin, big mustache, eyes, nose
+  ctx.fillStyle = '#e8b98a'; ctx.beginPath(); ctx.arc(0, -56 + lunge, 19, 0, 7); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-7, -62 + lunge, 3.5, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(7, -62 + lunge, 3.5, 0, 7); ctx.fill();
+  ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(-7, -62 + lunge, 1.8, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(7, -62 + lunge, 1.8, 0, 7); ctx.fill();
+  ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, -58 + lunge); ctx.lineTo(-2, -52 + lunge); ctx.lineTo(2, -52 + lunge); ctx.stroke();
+  // big grey-brown mustache + smile under it
+  ctx.fillStyle = '#8a7a5a';
+  ctx.beginPath(); ctx.ellipse(-8, -46 + lunge, 10, 4.5, -0.35, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(8, -46 + lunge, 10, 4.5, 0.35, 0, 7); ctx.fill();
+  ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(0, -40 + lunge, 7, 0.3, Math.PI - 0.3); ctx.stroke();
+  // ---- straw hat: wide brim + dome + brown band
+  ctx.fillStyle = '#f6d47c'; ctx.beginPath(); ctx.ellipse(0, -70 + lunge, 32, 8, 0, 0, 7); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.fillStyle = '#e8c25a'; ctx.beginPath(); ctx.ellipse(0, -78 + lunge, 17, 12, 0, Math.PI, 0); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.fillStyle = '#8a5a2a'; ctx.fillRect(-17, -80 + lunge, 34, 5);
+  ctx.restore();
+  // lunge "!" star, clear of the head
   if (h.state === 'LUNGE!' || h.state === 'CHASING') {
-    ctx.save(); ctx.translate(h.x + 44, h.y - 108);
+    ctx.save(); ctx.translate(h.x + 52, h.y - 118);
     ctx.fillStyle = '#ffd94d'; ctx.beginPath(); for (let i = 0; i < 16; i++) { const r = i % 2 ? 12 : 26, a = -Math.PI / 2 + i * Math.PI / 8; const x = Math.cos(a) * r, y = Math.sin(a) * r; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke();
     ctx.fillStyle = '#d92b1f'; ctx.font = '900 30px "Trebuchet MS", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('!', 0, 10); ctx.restore();
   }
