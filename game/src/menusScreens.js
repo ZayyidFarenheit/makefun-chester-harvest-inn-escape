@@ -4,8 +4,8 @@ import { LEVELS, PERKS } from './levelsData.js';
 import { card, text, inkText, rr, bubble } from './drawPrimitives.js';
 import { drawChester } from './chesterTurkey.js';
 import { drawHector } from './hectorFarmerAI.js';
-import { drawPretzel } from './pretzelDog.js';
-import { drawScenery } from './innScenery.js';
+import { drawBuster } from './busterDog.js';
+import { drawScenery, drawFarmyardDusk, drawFlameJet, drawHayBale, drawPumpkin, ovenUnit } from './innScenery.js';
 import { loadPerks } from './innPerksSave.js';
 
 function button(ctx, x, y, w, h, label, active, big) {
@@ -13,37 +13,87 @@ function button(ctx, x, y, w, h, label, active, big) {
   text(ctx, label, x + w / 2, y + h / 2 + (big ? 9 : 6), big ? 24 : 16, INK, 900, 'center');
   return { x, y, w, h, label };
 }
+function smallButton(ctx, x, y, w, h, label, active) {
+  rr(ctx, x, y, w, h, 8); ctx.fillStyle = active ? '#ffd94d' : 'rgba(255,248,231,0.92)'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke();
+  text(ctx, label, x + w / 2, y + h / 2 + 4, 12, INK, 900, 'center');
+  return { x, y, w, h, label };
+}
+function modeButton(ctx, x, y, w, h, name, sub, active) {
+  rr(ctx, x, y, w, h, 10);
+  ctx.fillStyle = active ? 'rgba(90,52,20,0.94)' : 'rgba(34,17,9,0.85)'; ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = active ? '#ffd94d' : '#8a6a3a'; ctx.stroke();
+  text(ctx, name, x + w / 2, y + 20, 17, active ? '#ffd94d' : '#f6b73c', 900, 'center');
+  text(ctx, sub, x + w / 2, y + 36, 11, '#fff3d6', 700, 'center');
+  return { x, y, w, h, label: name };
+}
+function goldTitle(ctx, s, x, y, size) {
+  ctx.save();
+  ctx.font = '900 ' + size + 'px "Trebuchet MS", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+  ctx.fillStyle = '#7a3a10'; ctx.fillText(s, x, y + 5);
+  ctx.lineWidth = 8; ctx.strokeStyle = '#3a1c08'; ctx.strokeText(s, x, y);
+  const grad = ctx.createLinearGradient(0, y - size, 0, y);
+  grad.addColorStop(0, '#ffe98a'); grad.addColorStop(0.5, '#f6b73c'); grad.addColorStop(1, '#d2691e');
+  ctx.fillStyle = grad; ctx.fillText(s, x, y);
+  ctx.restore();
+}
+function portraitBadge(ctx, x, y, r, draw) {
+  ctx.save();
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = '#ffd94d'; ctx.fill();
+  ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.clip();
+  ctx.translate(x, y + r * 0.55); ctx.scale(0.62, 0.62);
+  draw(ctx);
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+}
 export function drawMenu(ctx, s, t) {
-  drawScenery(ctx, LEVELS[6], t, 0);
-  // diorama: big Chester left, Hector right
-  drawChester(ctx, { x: 210, y: 520, face: 1, flutter: false, onGround: true }, t);
-  drawHector(ctx, { x: 1060, y: 578, dir: -1, state: 'CHASING', t: 0 }, t);
-  drawPretzel(ctx, { x: 930, y: 620, dir: -1, bark: 1 }, t);
-  ctx.save(); ctx.globalAlpha = 0.92; ctx.fillStyle = '#fff8e7'; ctx.fillRect(0, 0, FIELD.width, FIELD.height); ctx.restore();
-  // title
-  inkText(ctx, 'NO GRAVY FOR CHESTER!', 640, 108, 58, '#d92b1f', 900, 'center', 8);
-  text(ctx, 'Illustrated 8-Level Harvest Inn Escape  ·  5-State Farmer Thatch AI  ·  425°F Oven Blasts', 640, 140, 17, INK, 700, 'center');
+  // PLUCK & RUN cover: full-bleed dusk farmyard, no white wash — the scene IS the menu.
+  drawFarmyardDusk(ctx, t);
+  // --- diorama: pumpkin, Thatch, Buster, big Chester, hay, oven + flame jet
+  drawPumpkin(ctx, 110, 505, 44);
+  drawHector(ctx, { x: 260, y: 445, dir: 1, state: 'CHASING', t: 0 }, t);
+  ctx.save(); ctx.translate(380, 478); ctx.scale(1.25, 1.25);
+  drawBuster(ctx, { x: 0, y: 0, dir: 1, bark: 1 }, t); ctx.restore();
+  ctx.save(); ctx.translate(600, 395); ctx.scale(1.7, 1.7);
+  drawChester(ctx, { x: 0, y: 0, face: 1, flutter: true, onGround: false }, t); ctx.restore();
+  drawHayBale(ctx, 800, 470, 110, 64);
+  drawHayBale(ctx, 875, 425, 100, 58);
+  ovenUnit(ctx, 985, 430, 425, 0, t);
+  // glowing vent on the oven mouth where the jet bursts out
+  ctx.fillStyle = '#3a0d08'; ctx.beginPath(); ctx.ellipse(988, 505, 14, 42, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#ff8c1a'; ctx.beginPath(); ctx.ellipse(988, 505, 8, 30, 0, 0, 7); ctx.fill();
+  drawFlameJet(ctx, 990, 505, 340, 1, t);
+  // --- kicker pill
+  rr(ctx, 400, 16, 480, 28, 14); ctx.fillStyle = 'rgba(34,17,9,0.78)'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#f6b73c'; ctx.stroke();
+  text(ctx, 'THANKSGIVING STEALTHY BREAKOUT · FARMYARD → BARN → KITCHEN', 640, 35, 13, '#ffd94d', 800, 'center');
+  // --- huge golden title + character badges
+  portraitBadge(ctx, 255, 90, 32, c => drawChester(c, { x: 0, y: 0, face: 1, flutter: false, onGround: true }, t));
+  portraitBadge(ctx, 1025, 90, 32, c => drawHector(c, { x: 0, y: 0, dir: 1, state: 'PATROL', t: 0 }, t));
+  goldTitle(ctx, 'NO GRAVY FOR CHESTER!', 640, 106, 54);
+  inkText(ctx, 'Outsmart Farmer Thatch & Buster the Bloodhound — hide, draft Perks, bait traps & dodge 425°F ovens!', 640, 138, 16, '#fff3d6', 700, 'center', 4);
+  // --- mode buttons (PLUCK & RUN layout)
   const ui = {};
-  ui.modeStory = button(ctx, 340, 168, 200, 44, 'STORY · 8 LEVELS', s.mode === 'story', false);
-  ui.modeEndless = button(ctx, 550, 168, 200, 44, 'ENDLESS RUSH', s.mode === 'endless', false);
-  ui.modeStealth = button(ctx, 760, 168, 200, 44, 'STEALTH · 1 LIFE ×2', s.mode === 'stealth', false);
-  text(ctx, 'CHOOSE YOUR LEVEL', 640, 248, 16, '#8a6a3a', 800, 'center');
+  ui.modeStory = modeButton(ctx, 230, 530, 260, 40, 'GREAT ESCAPE', '8 Levels · 400+ Points', s.mode === 'story');
+  ui.modeEndless = modeButton(ctx, 510, 530, 260, 40, 'ENDLESS HARVEST', 'Endless · Rising Heat', s.mode === 'endless');
+  ui.modeStealth = modeButton(ctx, 790, 530, 260, 40, 'IRON OVEN', '1 Life · Score ×2 · 425°F', s.mode === 'stealth');
+  // --- big orange start
+  rr(ctx, 440, 580, 400, 52, 12); ctx.fillStyle = '#f07b1d'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+  rr(ctx, 444, 584, 392, 20, 8); ctx.fillStyle = 'rgba(255,220,140,0.5)'; ctx.fill();
+  text(ctx, '▶  START ESCAPE  [SPACE / CLICK]', 640, 614, 24, '#fff8e7', 900, 'center');
+  ui.start = { x: 440, y: 580, w: 400, h: 52, label: 'START' };
+  // --- small row: how to, level pills, perks, sound
+  ui.howto = smallButton(ctx, 340, 640, 140, 28, 'HOW TO PLAY', false);
   ui.levels = [];
   LEVELS.forEach((L, i) => {
-    const x = 340 + (i % 8) * 76, y = 258;
-    const b = button(ctx, x, y, 64, 48, String(L.n), s.level.n === L.n, false);
+    const b = smallButton(ctx, 499 + i * 36, 640, 30, 28, String(L.n), s.level.n === L.n);
     ui.levels.push(b);
-    text(ctx, L.sub, x + 32, y + 66, 9, INK, 700, 'center');
   });
-  ui.howto = button(ctx, 340, 340, 200, 44, 'HOW TO PLAY', false, false);
-  ui.perks = button(ctx, 550, 340, 200, 44, 'INN PERKS (' + loadPerks().length + '/6)', false, false);
-  ui.mute = button(ctx, 760, 340, 200, 44, s.audio.muted ? 'SOUND: OFF [M]' : 'SOUND: ON [M]', false, false);
-  ui.start = button(ctx, 440, 404, 400, 64, '▶  START ESCAPE', true, true);
-  text(ctx, 'Best score: ' + fmtScore(s.best) + '   ·   Dinner at 4:00 PM — escape before the feast!', 640, 500, 15, INK, 700, 'center');
-  text(ctx, 'Perks: ' + PERKS.map(p => (loadPerks().includes(p.id) ? '★ ' : '☆ ') + p.name).join('  ·  '), 640, 528, 12, '#8a6a3a', 700, 'center');
-  // mini Chester + Hector strip at bottom
-  drawChester(ctx, { x: 180, y: 610, face: 1, flutter: false, onGround: true }, t);
-  drawHector(ctx, { x: 1100, y: 578, dir: -1, state: 'PATROL', t: 0 }, t);
+  ui.perks = smallButton(ctx, 800, 640, 140, 28, 'INN PERKS (' + loadPerks().length + '/6)', false);
+  ui.mute = smallButton(ctx, 950, 640, 140, 28, s.audio.muted ? 'SOUND: OFF [M]' : 'SOUND: ON [M]', false);
+  // --- control ribbon
+  ctx.fillStyle = 'rgba(34,17,9,0.92)'; ctx.fillRect(0, 688, FIELD.width, 32);
+  ctx.fillStyle = '#fff8e7'; ctx.font = '700 13px "Trebuchet MS", sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('[A/D] RUN   ·   [SPACE] JUMP & FLUTTER   ·   [S] SLIDE   ·   [E] HIDE   ·   [SHIFT] DASH   ·   [CLICK] AIM CORN BALL', 640, 709);
   s.ui = ui;
 }
 export function drawHowTo(ctx, s) {
@@ -103,8 +153,8 @@ export function drawCaught(ctx, s) {
 export function drawEscaped(ctx, s) {
   drawScenery(ctx, LEVELS[7], 1.2, 0);
   card(ctx, 290, 110, 700, 500, '#fff8e7');
-  inkText(ctx, 'ESCAPED ALL 8 LEVELS!', 640, 168, 44, '#3f7a3a', 900, 'center');
-  text(ctx, 'DINNER TABLE EMPTY!', 640, 202, 22, '#d92b1f', 900, 'center');
+  inkText(ctx, 'ESCAPED!', 640, 178, 64, '#3f7a3a', 900, 'center', 8);
+  text(ctx, 'PARDONED!', 640, 214, 24, '#d92b1f', 900, 'center');
   const rows = [
     ['Final score', fmtScore(Math.floor(s.score))], ['Distance escaped', '1,340 m'], ['Close shaves', String(s.combo.closeShaves)],
     ['Time before 4:00 PM', s.clockMin < 240 ? Math.round(240 - s.clockMin) + ' min to spare' : 'Just in time!'],

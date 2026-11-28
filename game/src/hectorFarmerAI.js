@@ -40,8 +40,8 @@ export function drawHector(ctx, h, t) {
   const running = h.state === 'CHASING' || h.state === 'PATROL';
   const step = running ? Math.sin(t * 12) * 6 : 0;
   const lunge = h.state === 'LUNGE!' ? -10 + Math.sin(t * 30) * 2 : 0;
-  // ---- legs: dark trousers, running stride + black boots
-  ctx.fillStyle = '#3a2a1a';
+  // ---- legs: denim blue overalls + black boots (PLUCK & RUN farmer look)
+  ctx.fillStyle = '#3a5a8a';
   ctx.beginPath(); ctx.ellipse(-8 + step * 0.5, 32, 9, 22, 0.25, 0, 7); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke();
   ctx.beginPath(); ctx.ellipse(10 - step * 0.5, 32, 9, 22, -0.25, 0, 7); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#221109';
@@ -53,8 +53,12 @@ export function drawHector(ctx, h, t) {
   ctx.beginPath(); ctx.moveTo(-28, -26 + lunge); ctx.lineTo(28, -26 + lunge); ctx.moveTo(-28, -8 + lunge); ctx.lineTo(28, -8 + lunge); ctx.moveTo(-28, 10 + lunge); ctx.lineTo(28, 10 + lunge); ctx.stroke();
   ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(-12, -42 + lunge); ctx.lineTo(-12, 26 + lunge); ctx.moveTo(12, -42 + lunge); ctx.lineTo(12, 26 + lunge); ctx.stroke();
-  // ---- plain white apron with pocket (no tiny text — neat like the reference)
-  ctx.fillStyle = '#fff8e7'; ctx.beginPath(); ctx.roundRect(-19, -4 + lunge, 38, 40, 5); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke();
+  // ---- denim overall bib + straps over the plaid shirt
+  ctx.fillStyle = '#3a5a8a'; ctx.beginPath(); ctx.roundRect(-19, -4 + lunge, 38, 40, 5); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.fillStyle = '#2c4a72'; ctx.fillRect(-19, -4 + lunge, 38, 6);
+  ctx.fillStyle = '#3a5a8a'; ctx.fillRect(-19, -26 + lunge, 7, 24); ctx.fillRect(12, -26 + lunge, 7, 24);
+  ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.strokeRect(-19, -26 + lunge, 7, 24); ctx.strokeRect(12, -26 + lunge, 7, 24);
+  ctx.fillStyle = '#f6b73c'; ctx.beginPath(); ctx.arc(-15, -24 + lunge, 3, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(16, -24 + lunge, 3, 0, 7); ctx.fill();
   ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-19, 14 + lunge); ctx.lineTo(19, 14 + lunge); ctx.stroke();
   ctx.beginPath(); ctx.roundRect(-10, 20 + lunge, 20, 12, 3); ctx.stroke();
   // ---- back arm (holding a roasting fork, low)

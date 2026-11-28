@@ -6,7 +6,7 @@ import { drawScenery, drawFlames } from './innScenery.js';
 import { drawExitDoor, drawHideTable, drawOvenBlastBanner } from './innHazards.js';
 import { drawChester } from './chesterTurkey.js';
 import { drawHector, updateHector, AI_STATES } from './hectorFarmerAI.js';
-import { drawPretzel } from './pretzelDog.js';
+import { drawBuster } from './busterDog.js';
 import { spawnKnifeDrop, spawnKnifeSlide, updateKnives, drawKnife } from './innHazards.js';
 import { newChester, stepChester } from './playerPhysics.js';
 import { noiseValue, noiseLabel, nearHideSpot } from './stealthNoise.js';
@@ -36,7 +36,7 @@ function newState(levelN, mode) {
     trackIdx: L.n <= 2 ? 0 : L.n === 3 ? 1 : L.n <= 5 ? 2 : L.n <= 7 ? 3 : 4,
     planDone: 2, missions: newMissions(L), tutorialDone: {},
     chester: newChester(120), hector: { x: 180, y: 585, dir: 1, state: 'PATROL', t: 0, windup: 0, speed: L.hector, dist: 400, missed: false },
-    pretzel: { x: 300, y: 622, dir: 1, bark: 0 },
+    buster: { x: 300, y: 622, dir: 1, bark: 0 },
     knives: [], corns: [], spots: [{ x: 300, y: 600, label: 'PECAN' }, { x: 700, y: 600, label: 'HAY' }],
     blast: 0, blastT: 4, knifeT: 2, cartT: 5, time: 0, clearT: 0, caughtCount: 0,
     combo: newCombo(), particles: newParticles(), best: loadBest(), ui: {}, slowmo: 0,
@@ -169,11 +169,11 @@ function update(dt) {
     burst(s.particles, c.x, c.y - 40, 'leaf', 14); s.hector.state = 'SEARCHING'; s.hector.t = 0;
   }
   if (s.hector.missed) { s.hector.missed = false; }
-  // pretzel follows hector
-  s.pretzel.dir = Math.sign(s.hector.x - s.pretzel.x) || 1;
-  s.pretzel.x += Math.sign(s.hector.x - s.pretzel.x) * 190 * dt;
-  s.pretzel.bark = s.hector.state === 'CHASING' || s.hector.state === 'SEARCHING' ? 1 : Math.max(0, s.pretzel.bark - dt);
-  if (s.pretzel.bark) audio.sfx('yip');
+  // buster follows hector
+  s.buster.dir = Math.sign(s.hector.x - s.buster.x) || 1;
+  s.buster.x += Math.sign(s.hector.x - s.buster.x) * 190 * dt;
+  s.buster.bark = s.hector.state === 'CHASING' || s.hector.state === 'SEARCHING' ? 1 : Math.max(0, s.buster.bark - dt);
+  if (s.buster.bark) audio.sfx('yip');
   // oven blast cycle
   if (s.level.oven) {
     s.blastT -= dt;
@@ -247,8 +247,8 @@ function render(t) {
   for (const k of s.knives) drawKnife(ctx, k, t);
   // corn projectiles
   for (const co of s.corns) { ctx.fillStyle = '#f6b73c'; ctx.beginPath(); ctx.ellipse(co.x, co.y, 10, 14, 0.5, 0, 7); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#221109'; ctx.stroke(); }
-  // pretzel, hector, chester
-  drawPretzel(ctx, s.pretzel, t);
+  // buster, hector, chester
+  drawBuster(ctx, s.buster, t);
   drawHector(ctx, s.hector, t);
   if (s.hector.state === 'CHASING' || s.hector.state === 'LUNGE!') {
     // reference bubble, exactly as the top-1: "C'mere, gobbler!"
@@ -276,14 +276,14 @@ function render(t) {
 
 // ---- screenshot staging: exact compositions, real game code, deterministic ----
 function stageShot(name) {
-  if (name === 'menu' || name === 'start') { s = newState(7, 'story'); s.screen = 'menu'; return 'menu'; }
+  if (name === 'menu' || name === 'start') { s = newState(1, 'story'); s.screen = 'menu'; return 'menu'; }
   if (name === 'barn') {
     s = newState(3, 'story'); s.screen = 'play';
     s.score = 4860; s.coins = 1; s.lives = 3; s.corn = 2; s.stamina = 82; s.noise = 0.05; s.dist = 96; s.clockMin = 3 * 60 + 48;
     s.chester = { ...newChester(700), hide: true, x: 700, y: FIELD.groundY - 40 };
     s.hideSpot = { x: 700, y: 600, label: 'HAY' };
     s.hector = { x: 420, y: 585, dir: 1, state: 'SEARCHING', t: 1.1, windup: 0, speed: 180, dist: 280, missed: false };
-    s.pretzel = { x: 520, y: 622, dir: 1, bark: 1 };
+    s.buster = { x: 520, y: 622, dir: 1, bark: 1 };
     s.missions[0].done = true; s.missions[1].done = true;
     return 'play';
   }
@@ -297,7 +297,7 @@ function stageShot(name) {
   s.combo.closeShaves = 2; s.planDone = 2;
   s.chester = { ...newChester(560), x: 560, y: 470, vy: -120, onGround: false, flutter: true, flutters: 1, face: 1 };
   s.hector = { x: 180, y: 585, dir: 1, state: 'LUNGE!', t: 0, windup: 0.2, speed: 245, dist: 380, missed: false };
-  s.pretzel = { x: 330, y: 622, dir: 1, bark: 1 };
+  s.buster = { x: 330, y: 622, dir: 1, bark: 1 };
   s.blast = 1; s.blastT = 3;
   s.knives = [
     { kind: 'drop', x: 720, y: 340, vy: 120, telegraph: 0, w: 26, h: 110, done: false },

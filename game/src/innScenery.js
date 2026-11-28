@@ -54,7 +54,7 @@ function shelves(ctx, t) {
   }
   for (let i = 0; i < 4; i++) { ctx.fillStyle = '#f2c94c'; ctx.beginPath(); ctx.ellipse(920 + i * 62, 292, 26, 10, 0, 0, 7); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke(); }
 }
-function ovenUnit(ctx, x, y, temp, blast, t) {
+export function ovenUnit(ctx, x, y, temp, blast, t) {
   // red brick oven, open door, dial — the right-hand anchor of the kitchen
   ctx.fillStyle = '#b03a2a'; rr(ctx, x, y, 210, 190, 10); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
   ctx.fillStyle = '#8a2a1e'; ctx.fillRect(x + 12, y + 12, 186, 26);
@@ -126,12 +126,110 @@ export function drawFlames(ctx, x, y, w, power, t) {
   ctx.restore();
 }
 
+// ---- Dusk farmyard, PLUCK & RUN style: golden-hour sky, tree line, fence, dirt path.
+// Painterly 2.5D depth: the title and the characters sit in front of a real place.
+export function drawFarmyardDusk(ctx, t) {
+  const sky = ctx.createLinearGradient(0, 0, 0, 440);
+  sky.addColorStop(0, '#6e3d63'); sky.addColorStop(0.5, '#b45a3a'); sky.addColorStop(1, '#f2a541');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, FIELD.width, 440);
+  // low sun glow on the horizon (no hard disc — the reference has only warm light)
+  const sun = ctx.createRadialGradient(940, 360, 8, 940, 360, 300);
+  sun.addColorStop(0, 'rgba(255,224,150,0.9)'); sun.addColorStop(0.35, 'rgba(255,180,90,0.4)'); sun.addColorStop(1, 'rgba(255,170,70,0)');
+  ctx.fillStyle = sun; ctx.fillRect(640, 60, 600, 380);
+  // warm band hugging the horizon
+  const band = ctx.createLinearGradient(0, 400, 0, 440);
+  band.addColorStop(0, 'rgba(255,190,100,0)'); band.addColorStop(1, 'rgba(255,190,100,0.5)');
+  ctx.fillStyle = band; ctx.fillRect(0, 400, FIELD.width, 40);
+  // warm drifting clouds
+  ctx.fillStyle = 'rgba(255,200,140,0.5)';
+  for (let i = 0; i < 3; i++) {
+    const cx = 180 + i * 380 + Math.sin(t * 0.2 + i) * 8, cy = 120 + i * 46;
+    ctx.beginPath(); ctx.ellipse(cx, cy, 90, 18, 0, 0, 7); ctx.ellipse(cx + 60, cy + 8, 70, 14, 0, 0, 7); ctx.fill();
+  }
+  // distant autumn tree line: small muted canopies + trunks, behind the fence
+  ctx.fillStyle = '#5a3a3a';
+  for (let i = 0; i < 12; i++) {
+    const x = 40 + i * 108, h = 60 + ((i * 67) % 45);
+    ctx.fillRect(x - 5, 440 - h * 0.45, 10, h * 0.45);
+    ctx.beginPath(); ctx.arc(x, 440 - h * 0.55, 28 + ((i * 31) % 18), 0, 7); ctx.fill();
+  }
+  ctx.fillStyle = 'rgba(217,120,40,0.45)';
+  for (let i = 0; i < 12; i++) {
+    const x = 70 + i * 108;
+    ctx.beginPath(); ctx.arc(x, 408 - ((i * 47) % 30), 8 + (i % 3) * 4, 0, 7); ctx.fill();
+  }
+  // wooden fence
+  ctx.fillStyle = '#6e4423'; ctx.fillRect(0, 424, FIELD.width, 9); ctx.fillRect(0, 456, FIELD.width, 9);
+  for (let x = 24; x < FIELD.width; x += 112) { ctx.fillStyle = '#7a4a26'; ctx.fillRect(x, 402, 15, 76); }
+  // ground: warm dirt, darker toward the viewer
+  const g = ctx.createLinearGradient(0, 440, 0, FIELD.height);
+  g.addColorStop(0, '#a06a35'); g.addColorStop(0.55, '#8a5a2a'); g.addColorStop(1, '#6e4423');
+  ctx.fillStyle = g; ctx.fillRect(0, 440, FIELD.width, FIELD.height - 440);
+  // dirt path, perspective
+  ctx.fillStyle = '#c98a4b'; ctx.beginPath(); ctx.moveTo(520, 440); ctx.lineTo(760, 440); ctx.lineTo(1000, FIELD.height); ctx.lineTo(280, FIELD.height); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(255,220,150,0.25)'; ctx.beginPath(); ctx.moveTo(560, 440); ctx.lineTo(720, 440); ctx.lineTo(880, FIELD.height); ctx.lineTo(400, FIELD.height); ctx.closePath(); ctx.fill();
+  // grass tufts at the fence line
+  ctx.strokeStyle = '#5a7a2a'; ctx.lineWidth = 3;
+  for (let i = 0; i < 12; i++) {
+    const x = 30 + i * 104 + ((i * 37) % 40);
+    ctx.beginPath(); ctx.moveTo(x, 470); ctx.lineTo(x - 6, 452); ctx.moveTo(x, 470); ctx.lineTo(x, 450); ctx.moveTo(x, 470); ctx.lineTo(x + 6, 452); ctx.stroke();
+  }
+  // fallen autumn leaves
+  const leafCols = ['#d2691e', '#e8a33c', '#c0392b', '#f6b73c'];
+  for (let i = 0; i < 26; i++) {
+    const x = (i * 97 + 30) % FIELD.width, y = 470 + ((i * 53) % 230);
+    ctx.fillStyle = leafCols[i % 4]; ctx.beginPath(); ctx.ellipse(x, y, 7, 4, (i % 5) * 0.5, 0, 7); ctx.fill();
+  }
+  // vignette
+  const v = ctx.createRadialGradient(640, 360, 320, 640, 360, 820);
+  v.addColorStop(0, 'rgba(34,17,9,0)'); v.addColorStop(1, 'rgba(34,17,9,0.38)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, FIELD.width, FIELD.height);
+}
+
+// ---- Horizontal oven flame JET: the vertical real-fire renderer, rotated so the
+// flame shoots LEFT from the oven mouth — same irregular tongues, core and embers,
+// so the jet reads as fire, not a flat bar.
+export function drawFlameJet(ctx, x, y, len, power, t) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(-Math.PI / 2);
+  // local +x becomes world -y (up), local -y becomes world -x (left): the flame
+  // base sits at the mouth, its 140px width spans the jet's thickness, and its
+  // height (150 * power) becomes the jet's length.
+  drawFlames(ctx, -70, 0, 140, (len / 150) * power, t);
+  ctx.restore();
+}
+
+// Hay bale prop (menu diorama + farmyard): golden straw block with twine bands.
+export function drawHayBale(ctx, x, y, w = 110, h = 64) {
+  ctx.fillStyle = '#e8c25a'; rr(ctx, x - w / 2, y - h / 2, w, h, 10); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.strokeStyle = '#c9962e'; ctx.lineWidth = 2;
+  for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(x - w / 2 + 8, y - h / 2 + 10 + i * 10); ctx.lineTo(x + w / 2 - 8, y - h / 2 + 8 + i * 10); ctx.stroke(); }
+  ctx.strokeStyle = '#8a5a2a'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(x - w / 4, y - h / 2); ctx.lineTo(x - w / 4, y + h / 2); ctx.moveTo(x + w / 4, y - h / 2); ctx.lineTo(x + w / 4, y + h / 2); ctx.stroke();
+}
+
+// Pumpkin prop: ribbed orange pumpkin with stem and curl.
+export function drawPumpkin(ctx, x, y, r = 42) {
+  ctx.fillStyle = '#e86a1e'; ctx.beginPath(); ctx.ellipse(x, y, r, r * 0.82, 0, 0, 7); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.strokeStyle = '#c94f12'; ctx.lineWidth = 2.5;
+  for (const dx of [-r * 0.45, 0, r * 0.45]) { ctx.beginPath(); ctx.ellipse(x + dx, y, r * 0.42, r * 0.78, 0, 0, 7); ctx.stroke(); }
+  ctx.fillStyle = '#5a7a2a'; ctx.fillRect(x - 4, y - r * 0.82 - 12, 8, 16); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.strokeRect(x - 4, y - r * 0.82 - 12, 8, 16);
+  ctx.strokeStyle = '#5a7a2a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x + 4, y - r * 0.82 - 8); ctx.quadraticCurveTo(x + 26, y - r - 14, x + 34, y - r - 2); ctx.stroke();
+}
+
 export function drawScenery(ctx, level, t, blast) {
   const L = level;
   const sunset = L.n >= 8, barn = L.n === 3, cellar = L.n === 5;
-  wallpaper(ctx, t, !cellar);
-  if (cellar) { ctx.fillStyle = '#5a3a22'; ctx.fillRect(0, 0, FIELD.width, FIELD.groundY); }
-  bunting(ctx, t);
+  const farmyard = L.n <= 2;
+  if (farmyard) {
+    drawFarmyardDusk(ctx, t);
+  } else {
+    wallpaper(ctx, t, !cellar);
+    if (cellar) { ctx.fillStyle = '#5a3a22'; ctx.fillRect(0, 0, FIELD.width, FIELD.groundY); }
+    if (barn) { ctx.fillStyle = 'rgba(90,52,26,0.55)'; ctx.fillRect(0, 0, FIELD.width, FIELD.groundY); }
+    bunting(ctx, t);
+  }
   if (barn) {
     ctx.fillStyle = '#8a4a2a'; for (let i = 0; i < 10; i++) ctx.fillRect(i * 130, 60, 10, FIELD.groundY - 60);
     // crates + barrels fill the barn floor
@@ -142,18 +240,18 @@ export function drawScenery(ctx, level, t, blast) {
     ctx.fillStyle = '#d8a94e'; ctx.beginPath(); ctx.ellipse(950, 612, 52, 28, 0, 0, 7); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
     ctx.fillStyle = 'rgba(255,190,80,0.25)'; ctx.beginPath(); ctx.moveTo(300, 80); ctx.lineTo(420, 80); ctx.lineTo(700, FIELD.groundY); ctx.lineTo(420, FIELD.groundY); ctx.closePath(); ctx.fill();
   }
-  windowPane(ctx, 1060, 180, 150, 170, t, sunset);
+  if (!farmyard) windowPane(ctx, 1060, 180, 150, 170, t, sunset);
   if (L.n === 6) { shelves(ctx, t); }
   if (L.n >= 2) { // pumpkins
     for (let i = 0; i < 3; i++) { ctx.fillStyle = '#f07b1d'; ctx.beginPath(); ctx.ellipse(90 + i * 62, 596, 34, 28, 0, 0, 7); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke(); }
   }
   // hanging brass kettles, low on the wall so they never hide under the HUD
-  for (let i = 0; i < 2; i++) {
+  if (!farmyard) for (let i = 0; i < 2; i++) {
     const x = 960 + i * 130, sway = Math.sin(t + i * 2) * 4;
     ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, 190); ctx.lineTo(x + sway, 226); ctx.stroke();
     ctx.fillStyle = '#c9962e'; ctx.beginPath(); ctx.arc(x + sway, 242, 20, 0, 7); ctx.fill(); ctx.stroke();
   }
   if (L.oven) ovenUnit(ctx, 900, 330, L.temp, blast, t);
-  floorTiles(ctx);
+  if (!farmyard) floorTiles(ctx);
   // hay bales / tables are drawn by hazards/props in main (positioned per shot)
 }

@@ -13,7 +13,7 @@ devicePixelRatio up to 2×.
 dinner at 4:00 PM — 8 levels from the Maple Inn Coop to the Sunset Veranda & Maple Woods,
 dodging 425°F oven blasts and carving knives, hiding at tables and hay bales, tossing corn
 cobs to lure Thatch away. 5-state Farmer AI (PATROL / SUSPICIOUS / CHASING / SEARCHING /
-LUNGE!), Pretzel the dachshund, missions, tutorial, 3 modes (Story / Endless / Stealth),
+LUNGE!), Buster the Bloodhound, missions, tutorial, 3 modes (Great Escape / Endless Harvest / Iron Oven),
 6 unlockable inn perks, procedural bluegrass music + 14 comic SFX.
 
 **Controls:** ←/→ run · Space jump/flutter · ↓ slide · Shift dash · E hide · Click throw corn · P pause · M mute · R restart.
