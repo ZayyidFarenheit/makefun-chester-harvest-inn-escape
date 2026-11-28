@@ -9,7 +9,7 @@
 // 8 levels from the Maple Inn Coop to the Sunset Veranda & Maple Woods, dodging 425°F
 // oven blasts and carving knives, hiding at tables and hay bales, tossing corn cobs to
 // lure Thatch away. 5-state Farmer AI (PATROL / SUSPICIOUS / CHASING / SEARCHING /
-// LUNGE!), Pretzel the dachshund, missions, tutorial, 3 modes, 6 unlockable inn perks,
+// LUNGE!), Buster the Bloodhound, missions, tutorial, 3 modes, 6 unlockable inn perks,
 // procedural bluegrass music + 14 comic SFX, all drawn procedurally on HTML5 Canvas.
 //
 // Before handing in, this entrypoint also reads every screenshot's JPEG header and
