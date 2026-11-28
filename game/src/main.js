@@ -237,8 +237,10 @@ function render(t) {
   // hide spots
   drawHideTable(ctx, 300, 560, 'PECAN');
   ctx.fillStyle = '#d8a94e'; ctx.beginPath(); ctx.ellipse(700, 610, 52, 30, 0, 0, 7); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#221109'; ctx.stroke();
-  // oven blast banner + flames
-  if (blastPower > 0) { drawOvenBlastBanner(ctx, t); drawFlames(ctx, 760, 640, 420, blastPower, t); }
+  // oven fire: a small pilot flame is ALWAYS burning at the oven mouth in kitchen
+  // levels; an oven blast makes it huge. Fire is never absent.
+  if (s.level.oven) drawFlames(ctx, 760, 640, 420, Math.max(0.32, blastPower), t);
+  if (blastPower > 0) drawOvenBlastBanner(ctx, t);
   // exit door (right, glowing) — drawn after the flames so EXIT stays readable
   drawExitDoor(ctx, 1165, 640, t);
   // knives
