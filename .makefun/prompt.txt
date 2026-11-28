@@ -1,0 +1,86 @@
+Read https://make.fun/skill.md and build a TOP-1 CHAMPIONSHIP QUALITY, 100% ORIGINAL, ULTRA-LIVELY 2D ILLUSTRATED STORYBOOK TURKEY ESCAPE GAME for Make.fun bounty `turkey-run-game-01` ("Make the best turkey escape game").
+Work in a fresh directory inside your workspace (e.g., `chester-harvest-inn-escape`).
+First download the official kit from `https://make.fun/c/turkey-run-game-01/kit`, keep `vendor/makefun-game.ts` unchanged, and run `makefun init --license MIT --keypair <your-keypair-path>` BEFORE writing any game code.
+
+TITLE: "NO GRAVY FOR CHESTER! — Illustrated 8-Level Harvest Inn Escape: 5-State Farmer Hector AI, 425°F Oven Blasts, Carving Knives, Missions & Tutorial"
+
+================================================================
+1. ART DIRECTION — ULTRA-RAME, RAZOR-SHARP 2D ILLUSTRATED STORYBOOK (NO BLUR!)
+================================================================
+- Engine: Pure **HTML5 2D Canvas** (100% offline, ZERO external CDN/images/fonts — every illustration, wallpaper, tile grout, wood plank, ember, steam wisp, and comic callout rendered procedurally at crisp `devicePixelRatio` up to 2× so lines are razor-sharp and NEVER blurry!).
+- Visual Style: **Bustling Hand-Inked Vintage Picture-Book / Comic-Book Autumn Inn**:
+  - **Bold dark-espresso ink outlines (`#221109`, 2.5–3.5px)** on EVERY character, knife, oven, flame tongue, prop, and HUD card so every silhouette pops cleanly even when shrunk to a `768×480` contact sheet!
+  - **PACKED, FESTIVE SCENERY (ZERO EMPTY SPACE!):**
+    - Colorful **autumn festival bunting flags** & warm glowing string-bulbs draped overhead, gleaming hanging brass kettles & skillets swaying gently, braided dried corn & rosemary bundles,
+    - Tall paned country inn windows showing blazing golden-amber autumn maple trees & warm diagonal sunbeams,
+    - Shelves overflowing with glowing cranberry & honey jars, steaming pumpkin pies on cooling racks, mustard-and-terracotta diamond kitchen floor tiles, flickering hearth glow, carved pumpkins & hay wagons outdoors!
+    - Live ambient life everywhere: **swirling autumn maple leaves, rising golden oven embers, curling white steam puffs, bursting feathers, and crisp comic action callouts** — super lively yet cleanly spaced with ZERO overlapping text!
+
+================================================================
+2. 100% ORIGINAL EXPRESSIVE CHARACTERS & COMIC TIMING
+================================================================
+- **Hero Turkey — `CHESTER`:** Plump, lovable illustrated turkey wearing tiny round spectacles perched on his beak and a golden harvest ribbon, oversized panicked cartoon eyes that track nearby hazards, bobbing red wattle, fanned multi-toned rust-teal-gold tail feathers, bouncy wing-flutter jump, slick low slide, and dramatic bursts of feathers & maple leaves on narrow escapes!
+- **Relentless Pursuer — `CHEF-FARMER HECTOR`:** Boisterous, expressive vintage country innkeeper-farmer with a curly black mustache, puffy country chef hat, dark-green plaid vest, rolled sleeves, and cream apron reading **`"FOUR O'CLOCK FEAST!"`**, waving a gleaming silver **Carving Knife** & roasting fork, bursting **`!`** exclamation star, and witty comic speech bubbles (`"Back to the roasting pan, Chester!"`) + speedy little farm dachshund **`PRETZEL`** barking **`"YIP!"`** and sniffing hiding spots!
+- **Instantly Readable Thanksgiving Hazards (Clean Solid Typography — ZERO Smudged Text!):**
+  1. **Roaring Cast-Iron & Brass Roasting Oven (`425°F` + Bold Comic `OVEN BLAST!`):** Detailed open-door oven with giant readable `425°F` thermometer dial, billowing multi-layered yellow-orange-crimson comic flame wave + curling white steam puffs + bold slanted comic banner **`OVEN BLAST!`**!
+  2. **Gleaming Silver Carving Knives (`CARVING KNIFE!`):** Oversized shiny steel knives rattling on overhead magnetic wall racks (with bright red dashed drop-telegraph lines BEFORE plunging!) AND gliding horizontally with crisp white slash arcs so players can Flutter-Jump or Slide under them for **`CLOSE SHAVE! +600`**!
+  3. **Interactive Inn Props & Hide Spots:** Checkered banquet tables (`HIDE [E]` cleanly positioned above the table — never on Chester's face!), hay bales, cider barrels, slippery gravy puddles, bouncing rolling pins, and throwable **Chestnut Decoys (`CLICK / Q`)** that clatter and lure Hector away!
+
+================================================================
+3. COMPLETE GAME DESIGN: 8 DISTINCT LEVELS, SMOOTH TRANSITIONS, 3 MODES, MISSIONS & TUTORIAL
+================================================================
+- **8 Distinct Escalating Levels (Each with Different Scenery, Higher Speed & Smarter AI!):**
+  1. `LVL 1 — MAPLE INN COOP & TUTORIAL` (Live non-blocking interactive tutorial prompts + gentle Hector patrol, fence jumps)
+  2. `LVL 2 — HARVEST PUMPKIN MARKET` (Stacked pumpkins, sticky cranberry mud, rolling harvest carts)
+  3. `LVL 3 — CANDLELIT CIDER BARN` (Stealth timber barn, Hector's sweeping amber lantern search cone `? SEARCH`, Pretzel sniffing!)
+  4. `LVL 4 — WOODEN WATERMILL LANE` (Rolling oak casks, slippery gravy slicks, first sliding Carving Knife!)
+  5. `LVL 5 — JAM & SPICE CELLAR` (Multi-aisle pantry shelves, hanging herbs, falling copper pots, dual hiding spots)
+  6. `LVL 6 — BRICK PIE BAKERY` (Flour-dusted counters, steaming pumpkin pies, first roaring `410°F` Oven Blasts & wall-rack knives!)
+  7. `LVL 7 — GRAND INN KITCHEN (COVER CLIMAX!)` (Packed festive kitchen: roaring `425°F` Brick Oven + **`OVEN BLAST!`**, dropping & sliding Carving Knives + **`CARVING KNIFE!`** & **`CLOSE SHAVE! +600`**, festival bunting, sunlit windows, Pretzel & Hector lunging!)
+  8. `LVL 8 — SUNSET VERANDA & MAPLE WOODS EXIT` (Open-air golden sunset harvest veranda before **`DINNER AT 4:00 PM`**, twin `450°F` oven blasts & double knives leading to sunlit **`EXIT: MAPLE WOODS →`**!)
+- **Smooth Animated Level Transitions (NEVER Stiff/Abrupt!):**
+  - Reaching each level's glowing exit gate opens the doors with maple-leaf confetti + fanfare and plays a smooth ~1.5s warm fade showing a **Storybook Stage-Clear Card** (`✓ LEVEL X CLEARED! +1,000 PTS · +25s` -> `ENTERING LEVEL X+1/8: <NAME>`, skippable via `[SPACE]`), smoothly advancing into Level `X + 1`!
+- **Interactive Tutorial & Complete Menus:**
+  - **Level 1 Live Tutorial:** Sleek non-blocking floating hints (`[←/→] RUN`, `[SPACE] FLUTTER OVER FENCE`, `[↓] SLIDE`, `[E] HIDE FROM HECTOR`, `[CLICK] TOSS CHESTNUT`) that fade with green checkmarks once performed!
+  - **Main Menu (`MAIN MENU`):** Live bustling animated Maple Inn diorama with large expressive Chester & Hector, bold title **`NO GRAVY FOR CHESTER!`**, **3 Playable Modes** (`STORY ESCAPE · 8 LEVELS`, `ENDLESS FEAST RUSH`, `STEALTH CHALLENGE · 1 LIFE ×2`), clickable **8-Level Grid (`1`–`8`)**, **`HOW TO PLAY`** tutorial modal button, **6 Unlockable Inn Perks** (`localStorage`), Audio toggle, and giant **`▶ START ESCAPE`** button!
+  - **Pause Menu (`[P]` / `[ESC]`):** `RESUME`, `RESTART LEVEL [R]`, `HOW TO PLAY`, `MUTE AUDIO [M]`, `MAIN MENU` (always say `MAIN MENU`, never "TITLE SCREEN"!).
+- **Visible 5-State Farmer Hector AI & Narrow-Escape Widget (`hectorAI.js`):**
+  - Top-center AI strip: **`PATROL` | `SUSPICIOUS` | `CHASING` | `SEARCHING` | `LUNGE!`**
+  - When Hector winds up a lunge, display a crisp comic reaction bar cleanly above the action (ZERO overlap!): **`DODGE THE LUNGE! 0.2s` (`[▲ FLUTTER] · [▼ SLIDE] · [⇧ DASH]`)** + brief dramatic slow-mo!
+
+================================================================
+4. PROCEDURAL MUSIC & SFX + IRONCLAD ZERO-BUG PLAYABILITY (TOP 3 PLAYED LIVE!)
+================================================================
+- **Procedural WebAudio (`audioSynth.js`):** Upbeat bluegrass banjo + fiddle + washboard-percussion escape soundtrack that dynamically speeds up during `CHASING/LUNGE`, plus 14 punchy comic SFX (gobble, footsteps, flutter, slide, carving knife *SHING!*, roaring oven *WHOOSH!*, chestnut *CLACK!*, close-shave chime, Hector shout, Pretzel *YIP!*, level-clear fanfare, caught trombone, grand victory fanfare, `[M]` mute, auto-starts cleanly on first click/key!).
+- **ZERO-BUG GUARANTEE (Make.fun staff play Top 3 live in offline Chrome!):**
+  - `dt` clamped (`<= 0.05`), 0 `NaN`, 0 freeze, 0 softlock, forgiving coyote-time + jump buffering, fair hitboxes matching visuals, and 100% clean `[R]` / `PLAY AGAIN` / `MAIN MENU` reset with 0 console errors!
+
+================================================================
+5. SIGNATURE TOP-1 STORYBOOK HUD & 18 MODULAR ES FILES (`game/src/`)
+================================================================
+- Cohesive cream-parchment & walnut-ink HUD cards (crisp solid typography, ZERO overlapping text!):
+  - **Top-Left Card:** Giant bold **`SCORE`**, glowing **`×8 FEATHER RUSH!`** badge, **Feather Lives (`3/4` feather icons)**, **`NOISE: QUIET/LOUD`** speaker wave meter, **`STAMINA`** bar, **`CHESTNUTS ×3`**, and **4-Mission Live Checklist (`☑` / `☐`)**!
+  - **Top-Center Card:** 8-Level Progress Track (`COOP → BARN → CELLAR → KITCHEN → WOODS`, `15 m to exit`) + **5-State Hector AI Strip**!
+  - **Top-Right Card:** **Analog Clock (`3:55 PM · dinner at 4:00`)**, **`425°F`** badge, and **Illustrated Portrait of Chef-Farmer Hector (`LUNGE! winding up... · NEAR ━━●━━ FAR`)**!
+  - **Bottom Ribbon:** Clean dark-espresso keycap bar (`[←/→] RUN · [SPACE] FLUTTER · [↓] SLIDE · [SHIFT] DASH · [E] HIDE · [CLICK] TOSS CHESTNUT · [P] PAUSE · [M] MUTE · [R] RESTART`).
+- Split cleanly into **18 single-responsibility ES modules** under `game/src/`:
+  `config.js`, `drawPrimitives.js`, `levelsData.js`, `innScenery.js`, `chesterTurkey.js`, `hectorFarmerAI.js`, `pretzelDog.js`, `innHazards.js`, `playerPhysics.js`, `stealthNoise.js`, `missionsTracker.js`, `tutorialGuide.js`, `comboSlowMo.js`, `particlesComic.js`, `hudStorybook.js`, `menusScreens.js`, `innPerksSave.js`, `audioSynth.js`, `main.js`.
+
+================================================================
+6. 4 MANDATORY HD SCREENSHOTS (`1280×720`, <= 235 KB EACH) & VERIFICATION
+================================================================
+Capture 4 real, ultra-sharp live gameplay screenshots in `screenshots/` (`1280×720`, JPEG, EACH strictly `<= 235,000` bytes / `< 256 KiB`) covering EVERY requirement of Criterion #1:
+1. `1-inn-kitchen-cover.jpg` (COVER UTAMA — 70% AREA JURI!):
+   - **IN-PLAY CLIMAX IN LEVEL 7 GRAND INN KITCHEN!** Super-lively, razor-sharp 2D illustrated storybook masterpiece: **CHESTER** (spectacles & gold ribbon) mid-flutter-jump over a billowing multi-layered **`OVEN BLAST!`** shooting from an open **`425°F`** brick oven on the right, gleaming **Carving Knives** dropping from overhead rack + sliding below (`CARVING KNIFE!`, `CLOSE SHAVE! +600`), **CHEF-FARMER HECTOR** lunging from the left with speech bubble (`"Back to the roasting pan, Chester!"`) & `!` star, Pretzel barking `"YIP!"`, festival bunting & brass pots overhead, **`DODGE THE LUNGE! 0.2s` (`[▲ FLUTTER] · [▼ SLIDE] · [⇧ DASH]`)** bar cleanly placed with ZERO overlap, **`HIDE [E]`** table, glowing sunlit **`EXIT: MAPLE WOODS →`** door on the right, and full Top-1 HUD (`SCORE`, `NOISE`, `STAMINA`, `4-Mission Checklist`, `8-Level Track`, `5-State AI`, `3:55 PM Clock`, `Hector Portrait + NEAR/FAR`)!
+2. `2-main-menu-title.jpg`:
+   - **GORGEOUS BUSTLING ILLUSTRATED MAIN MENU:** Live animated Maple Inn diorama with large Chester & Hector, bold title **`NO GRAVY FOR CHESTER!`**, 3 Mode buttons, clickable 8-Level Grid (`1`–`8`), `HOW TO PLAY` & 6 Perks preview, and giant **`▶ START ESCAPE`** button!
+3. `3-barn-stealth-play.jpg`:
+   - **LEVEL 3 CANDLELIT CIDER BARN STEALTH IN PLAY:** Distinct lantern-lit red timber barn showing Chester crouched behind a hay bale (`HIDING [E] · NOISE: QUIET`) while **Hector is in `SEARCHING` state** sweeping his warm amber lantern vision cone and Pretzel sniffs nearby!
+4. `4-end-screen-escaped.jpg`:
+   - **POLISHED STORYBOOK END SCREEN (ESCAPED ALL 8 LEVELS + RESTART):** Celebratory **`ESCAPED ALL 8 LEVELS! DINNER TABLE EMPTY!`** victory card showing Run Summary (Score, Distance, Close Shaves, Time Before 4:00 PM, 3-Star Ribbon, Unlocked Perk, Caught/Escaped stats) and prominent **`↻ PLAY AGAIN [R]`** & **`MAIN MENU`** buttons!
+
+VERIFICATION & STOP BEFORE SUBMIT:
+- Live playtest in real desktop browser (Playwright/Chrome): verify Level 1 tutorial prompts, clear Level 1 -> verify smooth transition card & automatic progression into Level 2, test Flutter/Slide/Dash/Hide/Chestnut decoy, Level Select (Level 7), Pause Menu, `HOW TO PLAY`, Escaped/Caught screens, and Restart `[R]` — verify **0 console errors, 0 page errors, 0 freeze**.
+- `main.ts` (Node 22 stdlib only) copies `game/` and `screenshots/` to `/output` (`MAKEFUN_OUTPUT_DIR`) and writes `dossier.json` via unchanged `vendor/makefun-game.ts`.
+- Run `node main.ts` **TWICE** and verify exit code 0, byte-identical `dossier.json <= 1.5 MiB`, and ALL 4 screenshots `1280×720` and `<= 235,000` bytes.
+- Commit cleanly, then **STOP BEFORE `makefun submit`** and report file sizes & playtest results so all 4 screenshots can be visually inspected before submitting for Round 3 (`21:00 WIB`)!
